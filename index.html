@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>微信共享表格</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- 头部控制栏 -->
+        <header class="app-header">
+            <h1><i class="fas fa-table"></i> 共享表格</h1>
+            <div class="header-controls">
+                <button id="addRowBtn" class="btn btn-primary">
+                    <i class="fas fa-plus"></i> 添加行
+                </button>
+                <button id="addColBtn" class="btn btn-primary">
+                    <i class="fas fa-plus"></i> 添加列
+                </button>
+                <div class="dropdown">
+                    <button class="btn btn-secondary dropdown-toggle">
+                        <i class="fas fa-share-alt"></i> 分享
+                    </button>
+                    <div class="dropdown-content">
+                        <a href="#" id="shareLink"><i class="fas fa-link"></i> 生成分享链接</a>
+                        <a href="#" id="exportData"><i class="fas fa-download"></i> 导出数据</a>
+                        <a href="#" id="importData"><i class="fas fa-upload"></i> 导入数据</a>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- 表格容器 -->
+        <div class="table-container">
+            <div class="table-wrapper">
+                <table id="dataTable">
+                    <thead>
+                        <tr id="headerRow">
+                            <th class="corner-cell">
+                                <button id="clearAll" class="btn-icon" title="清空表格">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </th>
+                            <!-- 列标题会通过JS动态添加 -->
+                        </tr>
+                    </thead>
+                    <tbody id="tableBody">
+                        <!-- 表格行会通过JS动态添加 -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- 表格信息 -->
+        <div class="table-info">
+            <div class="info-item">
+                <span class="info-label">行数：</span>
+                <span id="rowCount" class="info-value">0</span>
+            </div>
+            <div class="info-item">
+                <span class="info-label">列数：</span>
+                <span id="colCount" class="info-value">0</span>
+            </div>
+            <div class="info-item">
+                <span class="info-label">最后更新：</span>
+                <span id="lastUpdated" class="info-value">-</span>
+            </div>
+        </div>
+
+        <!-- 分享模态框 -->
+        <div id="shareModal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3><i class="fas fa-share-alt"></i> 分享表格</h3>
+                    <button class="close-modal">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <p>复制以下链接分享给微信好友：</p>
+                    <div class="share-link-container">
+                        <input type="text" id="shareUrl" readonly>
+                        <button id="copyLink" class="btn btn-primary">
+                            <i class="fas fa-copy"></i> 复制
+                        </button>
+                    </div>
+                    <p class="share-tip">好友打开链接后，表格数据会自动同步到他们的设备。</p>
+                    <div class="qr-code-container">
+                        <div id="qrcode"></div>
+                        <p>扫描二维码分享</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 导入模态框 -->
+        <div id="importModal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3><i class="fas fa-upload"></i> 导入数据</h3>
+                    <button class="close-modal">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <p>粘贴导出的JSON数据：</p>
+                    <textarea id="importDataText" placeholder='例如：{"data":[["姓名","年龄"],["张三","25"]]}' rows="8"></textarea>
+                    <div class="modal-actions">
+                        <button id="confirmImport" class="btn btn-primary">导入</button>
+                        <button id="cancelImport" class="btn btn-secondary">取消</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 消息提示 -->
+        <div id="toast" class="toast"></div>
+    </div>
+
+    <!-- 引入JavaScript库 -->
+    <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
+    <!-- 引入应用脚本 -->
+    <script src="share.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
